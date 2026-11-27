@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aday.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.aday.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        debug {
+            // 调试包，装上就能用，不用配签名
+        }
+        release {
+            minifyEnabled false
+            // 想上架应用市场再配签名；自己用装 debug 包就行
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // 只用这一个：官方提供的 WebViewAssetLoader，让本地页面跑在安全来源下，
+    // 这样 localStorage（也就是你的记录）才存得住。
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
